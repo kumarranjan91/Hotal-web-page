@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hotel Management - Admin Panel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+
+
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:#eef2f6;
+}
+h2,h3,h4,p{margin:0;}
+
+
+header{
+    background:#0ea5a4;
+    color:white;
+    padding:15px 25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+header h2{font-size:22px;}
+header .admin{font-size:15px;}
+
+
+.sidebar{
+    width:220px;
+    background:white;
+    height:100vh;
+    position:fixed;
+    top:0;
+    left:0;
+    padding-top:80px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+.sidebar a{
+    display:block;
+    padding:15px 20px;
+    text-decoration:none;
+    color:#333;
+    font-weight:bold;
+    border-bottom:1px solid #ddd;
+}
+.sidebar a:hover{
+    background:#e6f9f8;
+    color:#0ea5a4;
+}
+
+
+.main{
+    margin-left:240px;
+    padding:20px;
+}
+
+
+.cards{
+    display:flex;
+    gap:20px;
+    margin-bottom:20px;
+}
+.card{
+    flex:1;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    text-align:center;
+}
+.card h3{font-size:26px;color:#0ea5a4;}
+.card p{color:#555}
+
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+th,td{
+    padding:12px;
+    border-bottom:1px solid #ddd;
+    font-size:14px;
+}
+th{
+    background:#0ea5a4;
+    color:white;
+}
+.status{
+    font-weight:bold;
+    padding:5px 10px;
+    border-radius:5px;
+}
+.booked{background:#ffe7e7;color:#c00;}
+.free{background:#e6ffe9;color:#0b8f0b;}
+.out{background:#fff3cd;color:#856404;}
+
+/* ====== FORMS ====== */
+.form-box{
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    width:400px;
+    margin-top:25px;
+}
+.form-box label{
+    font-weight:bold;
+}
+.form-box input, .form-box select{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border-radius:5px;
+    border:1px solid #aaa;
+}
+.form-box button{
+    width:100%;
+    background:#0ea5a4;
+    border:none;
+    color:white;
+    padding:10px;
+    cursor:pointer;
+    border-radius:5px;
+    font-size:16px;
+}
+.form-box button:hover{
+    background:#0c7e7c;
+}
+
+</style>
+</head>
+<body>
+
+
+<header>
+    <h2>🏨 Hotel Management — Admin Panel</h2>
+    <div class="admin">Admin User</div>
+</header>
+
+
+<div class="sidebar">
+    <a href="#">Dashboard</a>
+    <a href="#">Rooms</a>
+    <a href="#">Bookings</a>
+    <a href="#">Guests</a>
+    <a href="#">Staff</a>
+    <a href="#">Payments</a>
+    <a href="#">Logout</a>
+</div>
+
+
+<div class="main">
+
+   
+    <div class="cards">
+        <div class="card">
+            <h3>45</h3>
+            <p>Today's Check-ins</p>
+        </div>
+        <div class="card">
+            <h3>128</h3>
+            <p>Active Guests</p>
+        </div>
+        <div class="card">
+            <h3>₹72,400</h3>
+            <p>Today's Revenue</p>
+        </div>
+    </div>
+
+    
+    <h2>Room Status</h2>
+    <table>
+        <tr>
+            <th>Room No.</th>
+            <th>Type</th>
+            <th>Price</th>
+            <th>Status</th>
+        </tr>
+        <tr>
+            <td>101</td>
+            <td>Deluxe</td>
+            <td>₹3200</td>
+            <td><span class="status booked">Booked</span></td>
+        </tr>
+        <tr>
+            <td>204</td>
+            <td>Standard</td>
+            <td>₹1600</td>
+            <td><span class="status free">Available</span></td>
+        </tr>
+        <tr>
+            <td>305</td>
+            <td>Suite</td>
+            <td>₹4500</td>
+            <td><span class="status out">Check-out</span></td>
+        </tr>
+    </table>
+
+   
+    <div class="form-box">
+        <h3>Add New Booking</h3>
+        <label>Guest Name</label>
+        <input type="text" placeholder="Enter guest name">
+
+        <label>Room Type</label>
+        <select>
+            <option>Standard</option>
+            <option>Deluxe</option>
+            <option>Suite</option>
+        </select>
+
+        <label>Check-in Date</label>
+        <input type="date">
+
+        <label>Check-out Date</label>
+        <input type="date">
+
+        <button>Add Booking</button>
+    </div>
+
+</div>
+
+</body>
+</html>
